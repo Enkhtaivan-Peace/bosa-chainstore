@@ -1,0 +1,1 @@
+export const switchThemeDuration = 0.5

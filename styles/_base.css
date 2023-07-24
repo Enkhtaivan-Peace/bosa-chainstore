@@ -1,0 +1,23 @@
+@layer base {
+    body {
+        color: rgb(var(--foreground-rgb));
+    }
+    h1, h2, h3, h4, h5 {
+        @apply font-railwayBold;
+    }
+    h1, h2, h3, h4, h5, p, a, i, b, button {
+        @apply dark:text-white
+    }
+    h1 {
+        @apply text-3xl leading-wide;
+    }
+    h2 {
+        @apply text-2xl leading-medium;
+    }
+    h3 {
+        @apply text-xl leading-regular;
+    }
+    p {
+        @apply text-base text-gray-600 font-robotoRegular leading-semi-regular;
+    }
+}

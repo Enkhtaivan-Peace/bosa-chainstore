@@ -1,6 +1,9 @@
-import './globals.css'
+'use client'
+import '../styles/globals.css'
 import { Inter } from 'next/font/google'
-
+import { ThemeProvider } from 'a/common/theme/themeProvider'
+import { switchThemeDuration } from 'a/libs/constants'
+import Layout from 'a/components/layouts/Layout'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
@@ -9,9 +12,18 @@ export const metadata = {
 }
 
 export default function RootLayout({ children }) {
+
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body 
+        className={`${inter.className} bg-slate-50 dark:bg-gray-dark ${switchThemeDuration}`}
+      >
+        <ThemeProvider>
+          <Layout>
+              { children }
+          </Layout>
+        </ThemeProvider>
+      </body>
     </html>
   )
 }
