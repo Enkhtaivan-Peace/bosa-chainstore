@@ -1,3 +1,11 @@
 @layer components {
-    
+    .btn-slider-control {
+        @apply absolute top-1/2 z-40 -translate-y-1/2 p-4 border-none bg-gray-transparent-light hover:bg-gray-transparent;
+    }
+    .control-icon polyline {
+        stroke: #fff;
+    }
+    .disabled {
+        @apply  text-gray-lightest pointer-events-none border-gray-lightest;
+    }
 }

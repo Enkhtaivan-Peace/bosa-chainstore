@@ -4,7 +4,7 @@ function MenuItem({ text, href, onClick }) {
     
   return (
     <li 
-        className='px-5 py-4 hover:bg-gray-300 cursor-pointer leading-[1]' 
+        className='px-4 py-4 hover:bg-gray-300 cursor-pointer leading-semi-regular' 
         onClick={() => onClick(href)}
     >
         {text}

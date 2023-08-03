@@ -11,12 +11,12 @@ function Menu() {
         push(href)
   }
   return (
-    <nav className='h-[100px] border-b border-gray-300'>
+    <nav className='h-[100px]'>
       <Container>
         <div className='flex items-center justify-between'>
           <Logo />
           <ul 
-            className='hidden md:flex flex-wrap text-[13px] font-railwayBold leading-[22px]  tracking-widest uppercase '
+            className='hidden md:flex flex-wrap text-[13px] font-railwayBold  tracking-widest uppercase '
           >
               <MenuItem text={'Нүүр хуудас'}  href={'/'} onClick={onClick} />
               <MenuItem text={'Бидний тухай'} href={'/about'} onClick={onClick}/>
