@@ -4,6 +4,7 @@
 @import './partials/_button.css';
 @import './partials/_card.css';
 @import './partials/_typography.css';
+@import './partials/_container.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

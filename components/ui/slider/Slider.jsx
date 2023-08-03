@@ -6,7 +6,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
-import './slider.css';
+
 function Slider({ items, component }) {
   const [swiper, setSwiper] = useState(null);
   const [isFullInit, setIsFullInit] = useState(false);
@@ -40,8 +40,7 @@ function Slider({ items, component }) {
   return (
     <div className='relative w-full'>
       <Swiper
-        className='w-full h-full'
-        modules={[Navigation, Pagination, Scrollbar, A11y]}
+        modules={[Navigation, Scrollbar, A11y]}
         spaceBetween={50}
         slidesPerView={1}
         pagination={{ clickable: true }}

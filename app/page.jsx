@@ -7,20 +7,21 @@ import StoreCard from 'a/components/ui/card/StoreCard'
 import Container from 'a/components/ui/containers/Container'
 import Grid from 'a/components/ui/containers/Grid'
 import SectionTitle from 'a/components/ui/containers/section/SectionTitle'
-import Flex from 'a/components/ui/containers/Flex'
+import ParallaxBg from 'a/components/ui/containers/ParallaxBg'
 export default function Home() {
   return (
     <>
       <section className='text-center'>
             <h3 className='text-green-lighter py-6'>БАТАЛГААТ ХҮНС, БАЙНГЫН ХЭРЭГЛЭЭ...</h3>
-            <div className='bg-diamond flex justify-center'>
-              <Image 
-                src={'/img/foreground.png'} 
-                alt='ийм зураг байна' 
-                width={913} 
-                height={220}  
-              />
-            </div>
+            <ParallaxBg imgUrl={'/img/bg.jpg'} minHeight={240} className="flex justify-center items-center">
+                <Image 
+                  src={'/img/foreground.png'} 
+                  alt='ийм зураг байна' 
+                  width={913} 
+                  height={220}  
+                />
+              
+            </ParallaxBg>
       </section> 
       <section className='text-center'>
         <Container>
@@ -54,9 +55,7 @@ export default function Home() {
         </Container>  
       </section>
       <section className='bg-market'>
-           
       </section>
-      
       <section className='text-center'>
         <Container>
          <SectionTitle>
