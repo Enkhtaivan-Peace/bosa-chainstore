@@ -1,8 +1,11 @@
 @import './_fonts.css';
 @import './_vars.css';
 @import './_base.css';
-@import './_button.css';
-@import './_card.css';
+@import './partials/_button.css';
+@import './partials/_card.css';
+@import './partials/_typography.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+

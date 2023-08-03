@@ -1,16 +1,13 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
+    './public/**/*.html',
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
-    './styles/_base.css'
+    './styles/_base.css',
   ],
   darkMode: 'class',
-  purge: {
-    enabled: true,
-    content: ['./**/*.jsx'],
-  },
   theme: {
     screens: {
       'sm': '640px',
@@ -24,20 +21,37 @@ module.exports = {
       '2xl': '1536px',
       '3xl': '1600px',
     },
-    colors: {
-      'white': '#fff',
-      'blue': '#1fb6ff',
-      'purple': '#7e5bef',
-      'pink': '#ff49db',
-      'orange': '#ff7849',
-      'green': '#13ce66',
-      'yellow': '#ffc82c',
-      'gray-dark': '#273444',
-      gray: {
-        100: '#f7fafc',
-        600: '#8c8c8c',
-        900: '#1a202c',
+    container: {
+      center:true,
+      padding: '15px',
+      screens: {
+        sm: '640px', // Set max-width for small screens (e.g., mobile)
+        md: '768px', // Set max-width for medium screens (e.g., tablet)
+        lg: '1024px', // Set max-width for large screens (e.g., laptop)
+        xl: '1320px', // Set max-width for extra-large screens (e.g., desktop)
       },
+    },
+    colors: {
+      'transparent': 'rgba(0,0,0,0)',
+      'white': '#fff',
+      'blue': {
+        'disabled': '#6c757d',
+        'dark':'#343a40' 
+      },
+      gray: {
+        'main': '#DDD',
+        'lightest': '#999',
+        'lighter': '#777',
+        'base': '#555',
+        'middle': '#444',
+        'heavy': '#333',
+        'transparent': 'rgba(0,0,0,0.6)',
+        'transparent-light': 'rgba(0,0,0,0.2)',
+      },
+      green: {
+        'base': '#018001',
+        'lighter': '#5f9838'
+      }
     },
     spacing: {
       px: '1px',
@@ -77,11 +91,6 @@ module.exports = {
       96: '24rem',
     },
     fontFamily: {
-      notoRegular: ['Noto-Regular', 'sans-serif'],
-      notoMedium: ['Noto-Medium', 'sans-serif'],
-      notoBold: ['Noto-Bold', 'sans-serif'],
-      noto: ['Noto-Medium', 'sans-serif'],
-      
       railwayLight: ['Railway-Light', 'sans-serif'],
       railwayMedium: ['Railway-Medium', 'sans-serif'],
       railwayBold: ['Railway-Bold', 'sans-serif'],
@@ -90,36 +99,37 @@ module.exports = {
       robotoRegular: ['Roboto-Regular', 'sans-serif'],
       robotoMedium: ['Roboto-Medium', 'sans-serif'],
       robotoBold: ['Roboto-Bold', 'sans-serif'],
+
+      ptSerif: ['PT-Serif-Light', 'sans-serif'],
+      ptSerifItalic: ['PT-Serif-Light-Italic', 'sans-serif'],
     },
     fontSize: {
-      sm: '0.8rem',
+      'tiny': '12px',
+      xs: '13px',
+      sm: '14px',
       base: '16px',
-      xl: '18px',
+      lg: '18px',
+      xl: '20px',
       '2xl': '24px',
-      '3xl': '30px',
-      '4xl': '2.441rem',
-      '5xl': '3.052rem',
+      '3xl': '25px',
+      '4xl': '30px',
+      '5xl': '40px',
     },
     fontWeight: {
-      thin: '100',
-      hairline: '100',
-      extralight: '200',
-      light: '300',
-      normal: '400',
-      medium: '500',
-      semibold: '600',
-      bold: '700',
-      extrabold: '800',
-      'extra-bold': '800',
-      black: '900',
+      thin: '300',
+      regular: '400',
+      medium: '600',
+      bold: '700'
     },
     lineHeight: {
-      'extra-loose': '2.5',
-      'semi-regular': '24px',
-      'regular': '27px',
-      'medium': '35px',
-      'wide': '45px',
-      '12': '3rem',
+      'extra-loose': '19px',
+      'semi-regular': '22px',
+      'regular': '24px',
+      'medium': '27px',
+      'medium-extra': '28px',
+      'wide': '30px',
+      'wide-extra': '36px',
+      'widest': '45px'
     },
     letterSpacing: {
       tightest: '-.075em',
@@ -129,7 +139,7 @@ module.exports = {
       wide: '.025em',
       wider: '.05em',
       widest: '.1em',
-      widest: '.25em',
+      widest: '1px',
     },
     textIndent: {
       '128': '32rem',
@@ -160,11 +170,6 @@ module.exports = {
     boxShadow: {
       '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.3)',
     },
-    backgroundImage: {
-      'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-      'gradient-conic':
-        'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-    },
     blur: {
       xs: '2px',
     },
@@ -191,7 +196,10 @@ module.exports = {
     },
 
     extend: {
-      
+      backgroundImage: {
+        'diamond': "url('/img/bg.jpg')",
+        'market': "url('/img/cta2-bg.jpg')"
+      },
     },
   },
  

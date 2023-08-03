@@ -1,23 +1,35 @@
 @layer base {
     body {
-        color: rgb(var(--foreground-rgb));
+        @apply font-robotoRegular leading-medium-extra text-gray-base selection:bg-green-lighter;
     }
     h1, h2, h3, h4, h5 {
-        @apply font-railwayBold;
+        @apply font-railwayBold text-gray-heavy;
     }
     h1, h2, h3, h4, h5, p, a, i, b, button {
         @apply dark:text-white
     }
     h1 {
-        @apply text-3xl leading-wide;
+        @apply text-5xl leading-wide;
     }
     h2 {
-        @apply text-2xl leading-medium;
+        @apply text-4xl leading-widest;
     }
     h3 {
-        @apply text-xl leading-regular;
+        @apply text-2xl leading-wide-extra;
+    }
+    h4 {
+        @apply text-lg leading-medium;
+    }
+    label {
+        @apply text-green-lighter font-bold leading-extra-loose;
     }
     p {
-        @apply text-base text-gray-600 font-robotoRegular leading-semi-regular;
+        @apply font-robotoRegular text-base leading-regular;
+    }
+    button {
+        @apply flex items-center font-robotoRegular gap-1 py-1.5 px-3  border border-blue-dark leading-regular rounded transition hover:bg-blue-dark hover:text-white;
+    }
+    .disabled {
+        @apply  text-gray-lightest pointer-events-none border-gray-lightest;
     }
 }

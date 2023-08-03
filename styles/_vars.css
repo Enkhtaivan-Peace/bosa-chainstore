@@ -4,6 +4,42 @@
     --buttonColor:  blue;
     --background-start-rgb: 214, 219, 220;
     --background-end-rgb: 255, 255, 255;
+
+    --gray: #DDD;
+    --gray-lighter: #777;
+    --gray-base: #555;
+    --gray-middle:#444;
+    --gray-heavy: #333;
+    --gray-transparent-light: rgba(0,0,0,0.2);
+    --gray-transparent: rgba(0,0,0,0.6);
+    --green: #018001;
+    --green-lighter:#5f9838;
+
+    /* font-sizes */
+    --12: 12px;
+    --13px: 13px;
+    --14px: 14px;
+    --16px: 16px;
+    --18px: 18px;
+    --20px: 20px;
+    --24px: 24px;
+    --25px: 25px;
+    --30px: 30px;
+    /* line heights */
+    --19px: 19px;
+    --22px: 22px;
+    --24px: 24px;
+    --27px: 27px;
+    --28px: 28px;
+    --30px: 30px;
+    --36px: 36px;
+    --45px: 45px;
+
+    /* font weights */
+    --300: 300;
+    --400: 400;
+    --600: 600;
+    --700: 700;
   }
   
   @media (prefers-color-scheme: dark) {

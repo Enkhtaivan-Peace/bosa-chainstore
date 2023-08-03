@@ -1,0 +1,12 @@
+.card {
+    padding: theme('spacing[1.5]');
+    color: theme('colors.gray.lighter');
+    border: 1px solid black;
+    border-radius: theme('borderRadius.md');
+}
+
+@screen md {
+    .card {
+        color: var(--buttonColor);
+    }
+}

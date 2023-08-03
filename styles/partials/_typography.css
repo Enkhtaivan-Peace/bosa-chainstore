@@ -1,0 +1,8 @@
+@layer components {
+    .big-p {
+        @apply font-robotoLight text-xl font-thin leading-wide text-center max-w-[1000px] mx-auto;
+    }
+    .special-text {
+        @apply font-ptSerifItalic text-green-lighter italic leading-regular border-b border-green-lighter hover:text-gray-heavy hover:border-gray-heavy;
+    }
+}

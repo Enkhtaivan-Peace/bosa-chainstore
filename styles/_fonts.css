@@ -1,48 +1,12 @@
 @font-face {
-    font-family: 'NotoSans-Regular';
-    src: url('../common/assets/fonts/NotoSans-Regular.ttf') format('truetype');
-    font-weight: 400;
-  }
-  
-@font-face {
-    font-family: 'NotoSans-Regular-Italic';
-    src: url('../common/assets/fonts/NotoSans-Italic.ttf') format('truetype');
-    font-weight: 400;
-}
-
-@font-face {
-    font-family: 'Noto-Medium';
-    src: url('../common/assets/fonts/NotoSans-Medium.ttf') format('truetype');
-    font-weight: 500;
-}
-
-@font-face {
-    font-family: 'Noto-Medium-Italic';
-    src: url('../common/assets/fonts/NotoSans-MediumItalic.ttf') format('truetype');
-    font-weight: 500;
-}
-
-@font-face {
-    font-family: 'Noto-Bold';
-    src: url('../common/assets/fonts/NotoSans-Bold.ttf') format('truetype');
-    font-weight: 700;
-}
-
-@font-face {
-    font-family: 'Noto-Bold-Italic';
-    src: url('../common/assets/fonts/NotoSans-BoldItalic.ttf') format('truetype');
-    font-weight: 700;
-}
-
-@font-face {
     font-family: 'Railway-Light';
     src: url('../common/assets/fonts/Raleway-Light.ttf') format('truetype');
-    font-weight: 300;
+    font-weight: 400;
 }
 @font-face {
     font-family: 'Railway-Medium';
     src: url('../common/assets/fonts/Raleway-Medium.ttf') format('truetype');
-    font-weight: 500;
+    font-weight: 600;
 }
 @font-face {
     font-family: 'Railway-Bold';
@@ -70,4 +34,17 @@
     font-family: 'Roboto-Bold';
     src: url('../common/assets/fonts/Roboto-Bold.ttf') format('truetype');
     font-weight: 700;
+}
+
+
+@font-face {
+    font-family: 'PT-Serif-Light';
+    src: url('../common/assets/fonts/PTSerif-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'PT-Serif-Light-Italic';
+    src: url('../common/assets/fonts/PTSerif-Italic.ttf') format('truetype');
+    font-weight: 400;
 }
