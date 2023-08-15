@@ -3,12 +3,14 @@ import Container from 'a/components/ui/containers/Container'
 import SectionTitle from 'a/components/ui/containers/section/SectionTitle'
 import Image from 'next/image'
 import useElementPosition from 'a/common/window/useElementPosition'
+import useStoreRef from 'a/common/window/useStoreRefs'
 
 function AboutUs() {
-  const introRef = useRef(null)
-  useElementPosition(introRef, { globalName: 'intro' })
+  const aboutRef = useRef(null)
+  useElementPosition(aboutRef, { globalName: 'aboutUs' })
+  useStoreRef(aboutRef, { globalName: 'aboutRef' })
   return (
-    <section className='text-center' id='section-about-us'>
+    <section ref={aboutRef} className='text-center' id='section-about-us'>
         <Container>
           <div className='flex flex-col gap-4'>
             <SectionTitle>

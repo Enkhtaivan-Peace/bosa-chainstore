@@ -6,6 +6,8 @@ import Image from 'next/image'
 import HeaderSliderItem from './HeaderSliderItem'
 import { animated, useSpring } from '@react-spring/web'
 import useElementPosition from 'a/common/window/useElementPosition'
+import useStoreRef from 'a/common/window/useStoreRefs'
+import { useGlobalCtx } from 'a/common/global/useGlobalCtx'
 
 const sliderItems = [
   {
@@ -25,7 +27,9 @@ const sliderItems = [
 function Header() {
   const headerRef = useRef(null)
   useElementPosition(headerRef, { globalName: 'header' })
-
+  useStoreRef(headerRef, { globalName: 'headerRef' })
+  const { globalItems } = useGlobalCtx()
+  console.log('globalItems', globalItems)
   const [props, api] = useSpring(() => ({
     from: { 
         opacity: 0,
@@ -33,12 +37,15 @@ function Header() {
     to: { 
         opacity: 1  
     },
-    delay: 1000,
-}),[])
+    delay: 0.2,
+  }),[])
 
+  const style = {
+    marginTop: globalItems.header?.offsets.offsetHeight + 'px'
+  }
 
   return (
-    <animated.header ref={headerRef} className='mt-[100px]' style={props}>
+    <animated.header ref={headerRef} className='mt-[100px]' style={{ style, ...props}}>
         {/* <ThemeSwitcher /> */}
         <Slider 
           items={sliderItems} 

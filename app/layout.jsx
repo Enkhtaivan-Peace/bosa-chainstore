@@ -16,17 +16,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
 
-  const scrollIntertia = 70
+ 
   return (
     <html lang="en">
       <body id="body" className={`${inter.className} bg-slate-50 dark:bg-gray-dark ${switchThemeDuration}`}>
         <GlobalProvider>
           <ThemeProvider>
-            <ScrollContainer scrollIntertia={scrollIntertia}>
               <Layout>
                   { children }
               </Layout>
-            </ScrollContainer>
           </ThemeProvider>
         </GlobalProvider>
       </body>

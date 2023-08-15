@@ -6,10 +6,12 @@ import Grid from 'a/components/ui/containers/Grid'
 import StoreCard from 'a/components/ui/card/StoreCard'
 import { subStores } from 'a/libs/data'
 import useElementPosition from 'a/common/window/useElementPosition'
+import useStoreRef from 'a/common/window/useStoreRefs'
 
 function SubStores() {
   const subStoresRef = useRef(null)
   useElementPosition(subStoresRef, { globalName: 'subStores' })
+  useStoreRef(subStoresRef, { globalName: 'subStoresRef' })
   return (
     <section ref={subStoresRef} id='section-sub-stores' className='mb-10'>
         <Container>

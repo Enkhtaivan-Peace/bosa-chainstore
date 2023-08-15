@@ -10,6 +10,7 @@ import React, {
   import ResizeObserver from "resize-observer-polyfill";
 
   const ScrollContainer = ({ children, scrollIntertia }) => {
+   
     const isClient = typeof window !== 'undefined';
     const [{ y }, set] = useSpring(() => ({
       y: isClient ? [-window.pageYOffset] : [0],
@@ -46,7 +47,11 @@ import React, {
   
     useEffect(() => {
     if (!isClient) return;
-      const handleScroll = () => set({ y: [-window.scrollY] });
+      const handleScroll = () => {
+        set({ y: [-window.scrollY] })
+      };
+
+
       window.addEventListener("scroll", handleScroll);
       return () => window.removeEventListener("scroll", handleScroll);
     }, [set, isClient]);

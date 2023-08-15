@@ -8,10 +8,12 @@ import { posts } from 'a/libs/data'
 import PostCard from 'a/components/ui/card/PostCard'
 import { HiArrowLeft, HiArrowRight } from 'react-icons/hi'
 import useElementPosition from 'a/common/window/useElementPosition'
+import useStoreRef from 'a/common/window/useStoreRefs'
 
 function Posts() {
   const postsRef = useRef(null)
   useElementPosition(postsRef, { globalName: 'posts' })
+  useStoreRef(postsRef, { globalName: 'postsRef' })
   return (
     <section ref={postsRef} id='section-posts' className='text-center'>
         <Container>
