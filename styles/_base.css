@@ -29,5 +29,5 @@
     button {
         @apply flex items-center font-robotoRegular gap-1 py-1.5 px-3  border border-blue-dark leading-regular rounded transition hover:bg-blue-dark hover:text-white;
     }
-    
+   
 }

@@ -1,0 +1,69 @@
+'use client'
+import React, {
+    useLayoutEffect,
+    useCallback,
+    useRef,
+    useState,
+    useEffect
+  } from "react";
+  import { animated, useSpring } from "@react-spring/web";
+  import ResizeObserver from "resize-observer-polyfill";
+
+  const ScrollContainer = ({ children, scrollIntertia }) => {
+    const isClient = typeof window !== 'undefined';
+    const [{ y }, set] = useSpring(() => ({
+      y: isClient ? [-window.pageYOffset] : [0],
+      config: {
+        mass: 1,
+        tension: 200,
+        friction: scrollIntertia,
+        precision: 0.00001,
+        velocity: 0,
+        clamp: true
+      }
+    }));
+  
+    const viewportRef = useRef(null);
+    const [currentHeight, setCurrentHeight] = useState(isClient ? window.innerHeight : 0);
+  
+    const getCurrentHeight = useCallback(entries => {
+      for (let entry of entries) {
+        const crx = entry.contentRect;
+        setCurrentHeight(crx.height);
+      }
+    }, []);
+  
+    useLayoutEffect(() => {
+      const viewport = viewportRef.current;
+      if (!viewport) return;
+      let ro = new ResizeObserver(entries => getCurrentHeight(entries));
+      ro.observe(viewport);
+      return () => {
+        if (!ro) return;
+        ro.disconnect();
+      };
+    }, [getCurrentHeight]);
+  
+    useEffect(() => {
+    if (!isClient) return;
+      const handleScroll = () => set({ y: [-window.scrollY] });
+      window.addEventListener("scroll", handleScroll);
+      return () => window.removeEventListener("scroll", handleScroll);
+    }, [set, isClient]);
+  
+    return (
+      <>
+        <animated.div
+          style={{ transform: y.to(y => `translate3d(0,${y}px,0)`) }}
+          ref={viewportRef}
+          id='scroll-container'
+          className="scroll-container"
+        >
+          {children}
+        </animated.div>
+        <div style={{ height: currentHeight }} />
+      </>
+    );
+  };
+  
+export default ScrollContainer;

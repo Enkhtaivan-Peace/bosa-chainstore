@@ -4,6 +4,9 @@ import { Inter } from 'next/font/google'
 import { ThemeProvider } from 'a/common/theme/themeProvider'
 import { switchThemeDuration } from 'a/libs/constants'
 import Layout from 'a/components/layouts/MainLayout'
+import ScrollContainer from 'a/components/ui/containers/scroll/ScrollContainer'
+import { GlobalProvider } from 'a/common/global/useGlobalCtx'
+
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
@@ -13,16 +16,19 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
 
+  const scrollIntertia = 70
   return (
     <html lang="en">
-      <body 
-        className={`${inter.className} bg-slate-50 dark:bg-gray-dark ${switchThemeDuration}`}
-      >
-        <ThemeProvider>
-          <Layout>
-              { children }
-          </Layout>
-        </ThemeProvider>
+      <body id="body" className={`${inter.className} bg-slate-50 dark:bg-gray-dark ${switchThemeDuration}`}>
+        <GlobalProvider>
+          <ThemeProvider>
+            <ScrollContainer scrollIntertia={scrollIntertia}>
+              <Layout>
+                  { children }
+              </Layout>
+            </ScrollContainer>
+          </ThemeProvider>
+        </GlobalProvider>
       </body>
     </html>
   )

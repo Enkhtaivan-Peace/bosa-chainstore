@@ -1,22 +1,20 @@
+'use client'
 import React from 'react'
 import Header from 'a/components/layouts/Header'
 import Footer from 'a/components/layouts/Footer'
-import { useTheme } from 'next-themes'
-import Menu from './menu/Menu'
-import Image from 'next/image'
+import Nav from './nav/Nav'
 
 function MainLayout({ children }) {
-    const { theme } = useTheme()
 
   return (
-    <>  
-        <Menu />
+    <div>
+        <Nav />
         <Header />
-          <main>
-            { children }
-          </main>
+        <main>
+          { children }
+        </main>
         <Footer />
-    </>
+    </div>
   )
 }
 
